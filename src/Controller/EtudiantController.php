@@ -31,4 +31,46 @@ class EtudiantController extends AbstractController
     }
 
 
+    #[Route('/list' , name:'liste')]
+
+    public function listEtudiant()
+    {
+        $etudiants= array("ali", "Med");
+        $modules =array(
+            array(
+                "nom"=>"symfony",
+                "id"=>1,
+                "enseignants"=>"Ali",
+                "nbrHeures"=>42,
+                "date"=>"12-12-2021"
+            ),
+            array(
+                "nom"=>"JEE",
+                "id"=>2,
+                "enseignants"=>"Med",
+                "nbrHeures"=>31,
+                "date"=>"12-10-2021"
+             ),
+            array(
+                "nom"=>"BD",
+                "id"=>3,
+                "enseignants"=>"Ali",
+                "nbrHeures"=>42,
+                "date"=>"12-10-2021"
+            )
+    );
+
+        return $this->render('etudiant/list.html.twig', array('etudiants' => $etudiants,'listeModules'=>$modules));
+    }
+    #[Route('/affectation',name:'Affectation')]
+    public function affecter()
+    {
+        return $this->render('etudiant/affecter.html.twig');
+    }
+    #[Route('/indexFils',name:'index_fils')]
+    public function indexFils()
+    {
+        return $this->render('etudiant/index.html.twig');
+    }
+
 }
