@@ -70,7 +70,7 @@ class EtudiantController extends AbstractController
     #[Route('/indexFils',name:'index_fils')]
     public function indexFils()
     {
-        return $this->render('etudiant/index.html.twig');
+        return $this->forward('App\\Controller\\EtudiantController::listEtudiant');
     }
 
 }
